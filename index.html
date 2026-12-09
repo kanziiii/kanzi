@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كنزي</title>
+<meta name="claude:search" content="كنزي: حصالة رقمية للأطفال تعمل بجانب الحصالة العادية. يحدد الطفل هدفًا ويسجل كل ريال يدخره بتأكيد ولي الأمر، فيمتلئ صندوق كنز ذهبي حتى يصل للهدف. فيها أوسمة وسجل إيداعات وتقرير يُرسل بالواتساب. Kids savings tracker, piggy bank app, treasure chest goal progress.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#bfe9ff">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, encouraging — a child's own treasure book
+   IDEA: a pirate treasure chest that fills with gold coins as the child saves
+   PICTURE: big SVG chest; coin pile rises with progress, lid opens at the goal
+   COLOUR and TYPE: sea teal ground, chest wood brown, gold accent, coral for alerts; Baloo Bhaijaan 2
+   LAYOUT: one column app: chest on top, deposit buttons, badges, log, report */
+:root{color-scheme:light dark;--bg:light-dark(#bfe9ff,#14244a);--panel:light-dark(#ffffff,#1f3566);--ink:light-dark(#22305e,#f1f5ff);--mute:light-dark(#5b6a9a,#b6c3ea);--teal:light-dark(#1d8fe0,#5cb8ff);--pink:#ff6fa8;--green:#3cc47c;--purple:#8b6cff;--gold:#ffbf1f;--gold2:#ffe066;--wood:#c9733a;--wood2:#a45a26;--coral:#ff5a5f;--line:light-dark(#d6eaf8,#2e4b85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:"Cairo";src:url("cairo.ttf") format("truetype");font-weight:400 600;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 160px 60px at 12% 9%,light-dark(#fff,#2a3f78) 98%,transparent),radial-gradient(ellipse 120px 46px at 88% 22%,light-dark(#fff,#2a3f78) 98%,transparent),radial-gradient(ellipse 140px 50px at 20% 62%,light-dark(#ffffffb0,#2a3f7880) 98%,transparent),radial-gradient(ellipse 150px 54px at 85% 80%,light-dark(#ffffffb0,#2a3f7880) 98%,transparent),var(--bg) fixed;color:var(--ink);font:18px/1.6 "Cairo",Tahoma,system-ui,sans-serif;overflow-x:clip}
+button:active{transform:scale(.94)}
+:root{--sh:light-dark(#9fd3f2,#0c1733)}
+:root.girl{--bg:light-dark(#ffd6ea,#3b1640);--panel:light-dark(#fff,#55205a);--ink:light-dark(#5a1f4f,#fff0f8);--mute:light-dark(#9b5a88,#e6b6d6);--teal:light-dark(#d94f9a,#ff8cc6);--pink:#c86bff;--line:light-dark(#ffe1f0,#6e2f73);--sh:light-dark(#f5a6cc,#250b29)}
+:root.girl .boyonly,.girlonly{display:none}:root.girl .girlonly{display:inline}
+.gpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gpick button{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border:4px solid transparent;border-radius:24px;padding:10px;font-size:20px}
+.gpick button.on{border-color:var(--gold);background:var(--gold2);color:#4a2c00}
+.gpick svg{width:64px;height:64px}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.wrap{max-width:620px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+h1,h2{margin:0;line-height:1.1;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:99px;border:0;padding:8px 20px;font-weight:800;transition:transform .12s}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);padding:8px 12px;font-size:17px;width:100%}
+.card{background:var(--panel);border-radius:30px;padding:20px;margin-top:16px;box-shadow:0 6px 0 var(--sh)}
+.btn-gold{background:var(--gold);color:#4a2c00;box-shadow:0 5px 0 #d99a00;font-size:20px}.btn-teal{background:var(--teal);color:#fff}.btn-ghost{background:transparent;border:2px solid var(--line)}
+.mute{color:var(--mute);font-size:14px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:44px;font-weight:800;color:var(--pink);display:flex;align-items:center;gap:6px;text-shadow:0 3px 0 light-dark(#fff,#0c1733)}
+.logo svg{width:44px;height:44px;animation:wob 2.4s ease-in-out infinite}
+.kids{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kid{background:var(--panel);border:3px solid var(--line);padding:6px 16px;min-height:44px}
+.kid.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+</style>
+<header class="top">
+  <div class="logo" id="logo" role="button" tabindex="0" title="الرئيسية" style="cursor:pointer"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#ffbf1f" stroke="#d99a00" stroke-width="3"/><circle cx="15" cy="17" r="2.4" fill="#4a2c00"/><circle cx="25" cy="17" r="2.4" fill="#4a2c00"/><path d="M13.5 23 Q20 29 26.5 23" stroke="#4a2c00" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>كنزي</div>
+  <button class="btn-ghost" id="addKidBtn">+ طفل</button>
+</header>
+<div class="kids" id="kids"></div>
+
+<!-- setup -->
+<style>
+.setup h2{font-size:28px;margin-bottom:6px}
+.field{margin-top:12px}.field label{display:block;font-weight:700;margin-bottom:4px}
+.err{color:var(--coral);font-size:15px;min-height:22px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;background:var(--bg);padding:10px 12px;border-radius:16px}
+.consent input{width:26px;height:26px;min-height:0;flex:none;margin-top:2px;accent-color:var(--teal)}
+</style>
+<section class="card setup hide" id="setup">
+  <h2 id="setupTitle">يا هلا! خلنا نبدأ كنزك</h2>
+  <p class="mute" id="setupSub">اكتب اسمك، وش تبغى تشتري بفلوسك، وكم سعره.</p>
+  <div id="kidStep"><div class="field"><label>أنت</label><div class="gpick" id="gpick"><button type="button" data-g="b"><svg viewBox="0 0 64 64"><path d="M12 30 Q12 10 32 10 Q52 10 52 30 Q44 20 32 22 Q20 20 12 30Z" fill="#5a3a1a"/><circle cx="32" cy="34" r="20" fill="#ffd2a8"/><circle cx="25" cy="33" r="3" fill="#22305e"/><circle cx="39" cy="33" r="3" fill="#22305e"/><circle cx="21" cy="40" r="3.5" fill="#ff8fb8" opacity=".7"/><circle cx="43" cy="40" r="3.5" fill="#ff8fb8" opacity=".7"/><path d="M26 42 Q32 48 38 42" stroke="#a0522d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>ولد</button><button type="button" data-g="g"><svg viewBox="0 0 64 64"><path d="M10 52 Q8 14 32 12 Q56 14 54 52 Q50 30 32 24 Q14 30 10 52Z" fill="#7a3a1a"/><circle cx="14" cy="18" r="6" fill="#ff6fa8"/><circle cx="50" cy="18" r="6" fill="#ff6fa8"/><circle cx="32" cy="34" r="20" fill="#ffd2a8"/><circle cx="25" cy="33" r="3" fill="#22305e"/><circle cx="39" cy="33" r="3" fill="#22305e"/><circle cx="21" cy="40" r="3.5" fill="#ff8fb8" opacity=".7"/><circle cx="43" cy="40" r="3.5" fill="#ff8fb8" opacity=".7"/><path d="M26 42 Q32 48 38 42" stroke="#a0522d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>بنت</button></div></div>
+  <div class="field"><label for="sName">اسمك</label><input id="sName" maxlength="20" autocomplete="off"></div>
+  <div class="field"><label for="sGoal">حلمي (وش أبغى أشتري؟)</label><input id="sGoal" maxlength="30" placeholder="مثلًا: دراجة"></div>
+  <div class="field"><label for="sAmt">سعره بالريال</label><input id="sAmt" type="number" inputmode="numeric" min="1" max="100000"></div></div>
+  <div id="parentStep" class="hide">
+  <div class="field" id="pinField"><label for="sPin">رمز ولي الأمر (4 أرقام)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><div class="mute">يعتمد به ولي الأمر الإيداعات ويأكد السحب.</div>
+    <label for="sRec" style="margin-top:10px">كلمة الاستعادة (لو نسيت الرمز)</label><input id="sRec" maxlength="30" autocomplete="off" placeholder="كلمة يعرفها ولي الأمر فقط"></div>
+  <label class="consent" id="consentRow"><input type="checkbox" id="sConsent"> <span>أوافق كولي أمر على مشاركة بيانات ادخار أطفالي (أرقام فقط، بدون صور) مع صاحب مبادرة «كنزي» لقياس أثرها.</span></label></div>
+  <div class="err" id="sErr"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn-gold" id="sSave">يلا نبدأ</button><button class="btn-ghost hide" id="sCancel">رجوع</button></div>
+</section>
+
+<!-- main -->
+<style>
+.hero{text-align:center;padding-top:22px}
+.hero h2{font-size:clamp(26px,6vw,36px)}
+.goalname{color:var(--pink);font-weight:800}
+.eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.happy{animation:wob .5s ease-in-out 2}
+.drop{animation:drop .7s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes drop{from{transform:translateY(-150px)}to{transform:translateY(0);opacity:.2}}
+.toast{position:fixed;inset-inline:0;bottom:110px;margin:auto;width:max-content;max-width:90vw;background:var(--green);color:#fff;font-weight:800;font-size:22px;padding:10px 24px;border-radius:99px;box-shadow:0 5px 0 #24985c;z-index:11;animation:pop .4s}
+.chest{width:min(330px,82vw);height:auto;display:block;margin:6px auto 0}
+.lid{transform-origin:60px 112px;transition:transform .9s cubic-bezier(.3,1.6,.5,1)}
+.open .lid{transform:rotate(-28deg) translate(-6px,-14px)}
+.sum{font-size:clamp(38px,10vw,56px);font-weight:800;line-height:1;margin-top:4px}
+.sum small{font-size:20px;color:var(--mute);font-weight:700}
+.bar{height:16px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px auto 4px;max-width:380px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px;transition:width .6s}
+.left{font-weight:700}
+</style>
+<main id="main" class="hide">
+<section class="card hero v" data-v="home">
+  <h2>حلم <span id="kName"></span>: <span class="goalname" id="kGoal"></span></h2>
+  <svg class="chest" id="chest" viewBox="0 0 240 210" role="img" aria-label="صندوق الكنز">
+    <defs>
+      <clipPath id="inside"><rect x="40" y="112" width="160" height="78" rx="6"/></clipPath>
+      <radialGradient id="cg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff0a8"/><stop offset=".6" stop-color="#f5b301"/><stop offset="1" stop-color="#c78500"/></radialGradient>
+      <g id="coin"><ellipse rx="13" ry="7" fill="url(#cg)" stroke="#b07400" stroke-width="1.5"/><ellipse rx="7" ry="3.3" fill="none" stroke="#b07400" stroke-width="1"/></g>
+    </defs>
+    <ellipse cx="120" cy="198" rx="98" ry="9" fill="#000" opacity=".13"/>
+    <rect x="34" y="108" width="172" height="86" rx="10" fill="var(--wood)"/>
+    <rect x="40" y="112" width="160" height="78" rx="6" fill="#3b210c"/>
+    <g clip-path="url(#inside)"><g id="pile"></g></g>
+    <rect x="34" y="150" width="172" height="44" rx="6" fill="var(--wood)"/><rect x="34" y="150" width="172" height="8" fill="var(--wood2)"/>
+    <rect x="58" y="108" width="12" height="86" fill="#d9a441"/><rect x="170" y="108" width="12" height="86" fill="#d9a441"/>
+    <g class="girlonly"><path d="M88 167 l-4 -5 M93 165 l-2 -6 M98 165 l0 -6" stroke="#3b210c" stroke-width="2" stroke-linecap="round"/><path d="M152 167 l4 -5 M147 165 l2 -6 M142 165 l0 -6" stroke="#3b210c" stroke-width="2" stroke-linecap="round"/></g><circle class="eye" cx="96" cy="174" r="7" fill="#fff"/><circle class="eye" cx="144" cy="174" r="7" fill="#fff"/>
+    <circle cx="97" cy="175" r="3.6" fill="#22305e"/><circle cx="145" cy="175" r="3.6" fill="#22305e"/>
+    <circle cx="82" cy="184" r="5" fill="#ff6fa8" opacity=".6"/><circle cx="158" cy="184" r="5" fill="#ff6fa8" opacity=".6"/>
+    <path id="mouth" d="M110 183 Q120 192 130 183" stroke="#3b210c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="108" y="140" width="24" height="24" rx="12" fill="#ffe066" stroke="#d99a00" stroke-width="2"/><circle cx="120" cy="151" r="3.5" fill="#a45a26"/>
+    <g id="fall"></g>
+    <g class="lid">
+      <path d="M34 112 Q34 58 120 58 Q206 58 206 112 Z" fill="var(--wood)"/>
+      <path d="M44 106 Q46 70 120 68 Q194 70 196 106 Z" fill="#a0602e" opacity=".55"/>
+      <rect x="58" y="64" width="12" height="48" fill="#d9a441"/><rect x="170" y="64" width="12" height="48" fill="#d9a441"/>
+      <rect x="30" y="104" width="180" height="10" rx="4" fill="var(--wood2)"/>
+      <g class="girlonly"><path d="M120 62 L96 48 Q90 62 96 76Z" fill="#ff6fa8"/><path d="M120 62 L144 48 Q150 62 144 76Z" fill="#ff6fa8"/><circle cx="120" cy="62" r="7" fill="#ff3d8b"/></g>
+      <g class="boyonly"><path d="M120 50 l4 9 10 1 -7.5 7 2 10 -8.5 -5 -8.5 5 2 -10 -7.5 -7 10 -1z" fill="#ffe066" stroke="#d99a00" stroke-width="1.5"/></g>
+    </g>
+    <g id="sparkle" opacity="0"><path d="M120 18 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z" fill="#ffd65a"/><path d="M60 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd65a"/><path d="M184 36 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd65a"/></g>
+  </svg>
+  <div class="sum"><span id="kSum">0</span> <small>ريال</small></div>
+  <div class="bar"><i id="kBar" style="width:0"></i></div>
+  <div class="left" id="kLeft"></div>
+</section>
+
+<style>
+.dep h2{font-size:22px}
+.amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.amts button{background:transparent;padding:4px;border-radius:18px;min-height:64px;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;color:var(--ink)}
+.amts svg{width:100%;max-width:110px;height:auto;filter:drop-shadow(0 4px 0 #0002)}
+.amts button.on{border-color:var(--gold);background:var(--gold2);color:#4a2c00;transform:scale(1.06)}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.pend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:light-dark(#fff4cc,#4a3a10);border:3px dashed var(--gold);border-radius:20px;padding:8px 12px;margin-top:10px;font-weight:700;font-size:16px}
+.pend button{min-height:40px;font-size:16px;box-shadow:0 3px 0 #d99a00}
+.log li.wait{opacity:.6}
+.plist{list-style:none;padding:0;margin:10px 0;text-align:start;max-height:40vh;overflow:auto}
+.plist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.plist button{min-height:36px;padding:4px 12px;background:var(--bg);color:var(--coral);font-size:14px}
+</style>
+<section class="card dep v" data-v="home">
+  <h2>حطيت فلوس في حصالتي؟</h2><p class="mute" style="margin:0">اضغط على الفلوس اللي حطيتها</p>
+  <div class="pend hide" id="pendBar"><span id="pendTxt"></span><button class="btn-gold" id="apprBtn">اعتماد</button></div>
+  <div class="amts" id="amts"></div>
+  <div class="row"><button class="btn-ghost" id="otherBtn">مبلغ آخر</button><button class="btn-ghost" id="wdBtn">أخذت من كنزي</button></div>
+</section>
+
+<style>
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
+.badge{text-align:center;padding:12px 6px;border-radius:22px;background:var(--line);font-size:15px;font-weight:800;line-height:1.3;opacity:.45;filter:grayscale(1)}
+.badge.got{opacity:1;filter:none;color:#fff;animation:pop .5s}
+.badge.got:nth-child(6n+1){background:var(--green)}.badge.got:nth-child(6n+2){background:var(--teal)}.badge.got:nth-child(6n+3){background:var(--purple)}.badge.got:nth-child(6n+4){background:var(--pink)}.badge.got:nth-child(6n+5){background:#ff9a3c}.badge.got:nth-child(6n){background:var(--gold);color:#4a2c00}
+.badge svg{width:46px;height:46px;display:block;margin:0 auto 4px}
+</style>
+<section class="card v" data-v="badges"><h2 style="font-size:22px">أوسمتي</h2><div class="badges" id="badges"></div></section>
+
+<style>
+.log{list-style:none;margin:8px 0 0;padding:0}
+.log li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.log li:last-child{border:0}
+.plus{color:var(--teal);font-weight:800;white-space:nowrap}.minus{color:var(--coral);font-weight:800;white-space:nowrap}
+.done-goals{margin-top:10px}
+</style>
+<section class="card v" data-v="log">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="font-size:22px">سجل كنزي</h2><button class="btn-ghost" id="undoBtn" style="font-size:14px">تراجع عن آخر عملية</button></div>
+  <ul class="log" id="log"></ul>
+  <div class="done-goals mute" id="doneGoals"></div>
+</section>
+
+<style>
+.rep textarea{width:100%;min-height:300px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:10px;font:15px/1.7 "Cairo",Tahoma,sans-serif;color:var(--ink);resize:vertical}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;background:#1f9e57;color:#fff;font-weight:700;text-decoration:none;padding:8px 16px}
+</style>
+<section class="card rep v" data-v="report">
+  <h2 style="font-size:22px">تقرير لولي الأمر</h2>
+  <p class="mute">ملخص الادخار لإرساله لصاحب المبادرة.</p>
+  <textarea id="repTxt" readonly></textarea>
+  <div class="row"><button class="btn-teal" id="copyBtn">نسخ التقرير</button><a class="wa" id="waLink" href="#" target="_blank" rel="noopener">إرسال بالواتساب</a></div>
+</section>
+<style>
+.quiz-sc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.quiz-sc div{background:var(--bg);border-radius:20px;padding:12px;text-align:center}
+.quiz-sc b{display:block;font-size:30px;line-height:1.1;color:var(--teal)}
+details.set summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44px;display:flex;align-items:center}
+.set textarea{width:100%;min-height:90px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:10px;font:13px/1.5 monospace;color:var(--ink);direction:ltr}
+.set h4{margin:16px 0 4px;font-size:17px}
+</style>
+<section class="card v" data-v="report">
+  <h2 style="font-size:22px">اختبار كنزي</h2>
+  <p class="mute">5 أسئلة سريعة في البداية، ونفسها بعد شهر، عشان نشوف وش تعلّم الطفل.</p>
+  <div class="quiz-sc"><div>اختبار البداية<b id="preS">—</b><span class="mute" id="preD"></span></div><div>اختبار النهاية<b id="postS">—</b><span class="mute" id="postD"></span></div></div>
+  <div class="row"><button class="btn-teal" id="preBtn">ابدأ اختبار البداية</button><button class="btn-teal" id="postBtn">ابدأ اختبار النهاية</button></div>
+  <p class="mute" id="postHint"></p>
+</section>
+<section class="card v set" data-v="report">
+<details class="set"><summary>الإعدادات</summary>
+  <div class="row"><button class="btn-ghost" id="editBtn">تعديل الهدف</button></div>
+  <h4>نسخة احتياطية</h4>
+  <p class="mute">انسخ الرمز واحفظه أو أرسله لنفسك. لو انمسحت البيانات أو غيرت الجوال ترجعها منه.</p>
+  <div class="row"><button class="btn-teal" id="bkBtn">إنشاء نسخة احتياطية</button></div>
+  <textarea id="bkTxt" class="hide" readonly></textarea>
+  <div class="row hide" id="bkRow"><button class="btn-ghost" id="bkCopy">نسخ الرمز</button><a class="wa" id="bkWa" href="#" target="_blank" rel="noopener">أرسله لنفسي بالواتساب</a></div>
+  <h4>استعادة</h4>
+  <textarea id="rsTxt" placeholder="الصق رمز النسخة الاحتياطية هنا"></textarea>
+  <div class="row"><button class="btn-ghost" id="rsBtn">استعادة البيانات</button></div>
+  <div class="err" id="rsErr"></div>
+  <h4>منطقة خطرة</h4>
+  <div class="row"><button class="btn-ghost" id="delBtn" style="color:var(--coral)">حذف هذا الطفل</button></div>
+</details>
+</section>
+<p class="mute" style="text-align:center;margin-top:16px">البيانات محفوظة على هذا الجهاز فقط.</p>
+</main>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,30,32,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg{background:var(--panel);border-radius:22px;padding:22px;width:min(420px,100%);text-align:center}
+.dlg h3{margin:0 0 6px;font-size:26px;line-height:1.2}
+.pinrow{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:12px;border-radius:50%;background:var(--gold);animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<style>
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--panel);padding:8px max(2vw,8px) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 var(--sh);border-radius:26px 26px 0 0;max-width:640px;margin:0 auto}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--mute);font-size:14px;padding:6px 2px;min-height:56px;border-radius:18px}
+.tabs svg{width:28px;height:28px}
+.tabs button.on{background:var(--gold2);color:#4a2c00}
+main{padding-bottom:96px}
+.v.off{display:none}
+</style>
+<nav class="tabs hide" id="tabs" aria-label="القائمة الرئيسية">
+<button data-t="home" class="on"><svg viewBox="0 0 28 28"><rect x="4" y="12" width="20" height="12" rx="3" fill="#c9733a"/><path d="M4 13 Q4 5 14 5 Q24 5 24 13Z" fill="#a45a26"/><circle cx="10.5" cy="17" r="1.5" fill="#fff"/><circle cx="17.5" cy="17" r="1.5" fill="#fff"/><path d="M11.5 20 Q14 22 16.5 20" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>كنزي</button>
+<button data-t="badges"><svg viewBox="0 0 28 28"><path d="M9 2h4l2 8h-4z" fill="#ff6fa8"/><path d="M19 2h-4l-2 8h4z" fill="#5cb8ff"/><circle cx="14" cy="17.5" r="8.5" fill="#ffbf1f" stroke="#d99a00" stroke-width="1.5"/><circle cx="11.3" cy="16.5" r="1.3" fill="#4a2c00"/><circle cx="16.7" cy="16.5" r="1.3" fill="#4a2c00"/><path d="M11.5 19.5 Q14 21.8 16.5 19.5" stroke="#4a2c00" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>أوسمتي</button>
+<button data-t="log"><svg viewBox="0 0 28 28"><rect x="4" y="3" width="16" height="22" rx="3" fill="#8b6cff"/><rect x="4" y="3" width="4" height="22" rx="2" fill="#6a4fe0"/><rect x="10" y="8" width="7" height="2" rx="1" fill="#fff"/><rect x="10" y="12" width="7" height="2" rx="1" fill="#fff"/><rect x="10" y="16" width="5" height="2" rx="1" fill="#fff"/><g transform="rotate(35 21 16)"><rect x="19" y="6" width="4" height="15" rx="1" fill="#ffbf1f"/><path d="M19 21 h4 l-2 4z" fill="#ffd2a8"/><rect x="19" y="5" width="4" height="3" rx="1" fill="#ff6fa8"/></g></svg>سجلي</button>
+<button data-t="report"><svg viewBox="0 0 28 28"><rect x="5" y="4" width="18" height="21" rx="3" fill="#3cc47c"/><rect x="10" y="2" width="8" height="5" rx="2" fill="#2a9d61"/><rect x="8.5" y="16" width="3" height="5" rx="1" fill="#fff"/><rect x="12.5" y="12" width="3" height="9" rx="1" fill="#ffe066"/><rect x="16.5" y="9" width="3" height="12" rx="1" fill="#fff"/></svg>التقرير</button>
+</nav>
+<div class="ov hide" id="ov"><div class="dlg"><button class="xbtn" id="dX" aria-label="إغلاق">×</button>
+  <h3 id="dTitle"></h3><p id="dMsg" class="mute"></p>
+  <input id="dPin" type="password" inputmode="numeric" maxlength="4" placeholder="رمز ولي الأمر" autocomplete="off">
+  <div class="err" id="dErr"></div>
+  <button class="link" id="forgot">نسيت الرمز؟</button>
+  <div class="pinrow"><button class="btn-gold" id="dOk">تأكيد</button><button class="btn-ghost" id="dNo">إلغاء</button></div>
+</div></div>
+<style>
+.opts{display:grid;gap:10px;margin-top:12px}
+.opts button{background:var(--bg);border:3px solid var(--line);border-radius:20px;text-align:start;padding:10px 16px;font-size:19px;color:var(--ink)}
+.opts small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.opts button.right{border-color:var(--green);background:light-dark(#d9f7e6,#1d5a3c)}
+.opts button.wrong{border-color:var(--coral);background:light-dark(#ffe1e1,#5a1d22)}
+.lesson-body{font-size:18px;background:var(--bg);border-radius:18px;padding:12px;margin:10px 0;text-align:start}
+.step{font-size:14px;color:var(--mute);font-weight:700}
+.dlg{position:relative}
+.xbtn{position:absolute;top:10px;inset-inline-start:10px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:26px;line-height:1}
+#d2 h3,#d2 .step{padding-inline:44px}
+.link{background:transparent;color:var(--teal);font-size:15px;min-height:36px;text-decoration:underline}
+#d2 input{margin-top:10px;text-align:center}
+</style>
+<div class="ov hide" id="ov2"><div class="dlg" id="d2"></div></div>
+<div class="confetti" id="conf"></div>
+
+<script>
+{
+const KEY='kanzi.v1';
+let S={kids:[],cur:null,pin:null};
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.kids))S=p}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dShow=s=>{const [y,m,d]=s.split('-');return `${+d}/${+m}/${y}`};
+const kid=()=>S.kids.find(k=>k.id===S.cur);
+const total=k=>k.log.reduce((a,e)=>a+e.a,0);
+const MONEY=a=>{
+  if(a===1)return '<svg viewBox="0 0 80 60"><circle cx="40" cy="30" r="25" fill="#ffd34d" stroke="#d99a00" stroke-width="4"/><circle cx="40" cy="30" r="18" fill="none" stroke="#e8a900" stroke-width="2" stroke-dasharray="3 3"/><text x="40" y="39" text-anchor="middle" font-size="26" font-weight="900" fill="#8a5a00" font-family="Cairo,sans-serif">1</text><path d="M18 14 l3 -6 M62 14 l-3 -6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+  const c={5:['#b892ff','#7a4fe0'],10:['#ffb46b','#d9772a'],50:['#6fd3c7','#2a9d8f']}[a];
+  return `<svg viewBox="0 0 80 60"><rect x="3" y="9" width="74" height="42" rx="8" fill="${c[0]}" stroke="${c[1]}" stroke-width="3" transform="rotate(-4 40 30)"/><rect x="10" y="15" width="60" height="30" rx="5" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" transform="rotate(-4 40 30)"/><circle cx="40" cy="30" r="12" fill="#fff"/><text x="40" y="36" text-anchor="middle" font-size="${a>9?15:18}" font-weight="900" fill="${c[1]}" font-family="Cairo,sans-serif">${a}</text><circle cx="18" cy="31" r="3" fill="#fff" opacity=".8"/><circle cx="62" cy="29" r="3" fill="#fff" opacity=".8"/></svg>`;
+};
+const AMTS=[1,5,10,50];
+
+const BADGES=[
+ {id:'first',t:'أول ريال',ok:k=>k.log.some(e=>e.a>0)},
+ {id:'five',t:'5 إيداعات',ok:k=>k.log.filter(e=>e.a>0).length>=5},
+ {id:'week',t:'7 أيام ادخار',ok:k=>new Set(k.log.filter(e=>e.a>0).map(e=>e.d)).size>=7},
+ {id:'half',t:'نص الطريق',ok:k=>total(k)>=k.goal/2},
+ {id:'hold',t:'صامد',ok:k=>k.log.length>=5&&!k.log.some(e=>e.a<0)},
+ {id:'goal',t:'حققت حلمي',ok:k=>total(k)>=k.goal||k.done.length>0},
+ {id:'res',t:'قاومت رغبة',ok:k=>(k.res||0)>=1},
+ {id:'learn',t:'متعلم ذكي',ok:k=>(k.lr||0)>=3}
+];
+const star='<svg viewBox="0 0 40 40"><path d="M20 2l5 11 12 1.4-9 8.2 2.6 12L20 28.6 9.4 34.6 12 22.6 3 14.4 15 13z" fill="#ffe066" stroke="#d99a00" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="19" r="1.8" fill="#4a2c00"/><circle cx="24" cy="19" r="1.8" fill="#4a2c00"/><path d="M16.5 23.5 Q20 27 23.5 23.5" stroke="#4a2c00" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="13" cy="23" r="1.8" fill="#ff8fb8"/><circle cx="27" cy="23" r="1.8" fill="#ff8fb8"/></svg>';
+
+function renderKids(){
+  $('kids').innerHTML=S.kids.map(k=>`<button class="kid ${k.id===S.cur?'on':''}" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join('');
+}
+function drawPile(p){
+  const n=Math.round(Math.min(p,1)*28),rows=[];let i=0;
+  for(let r=0;i<n;r++){const y=146-r*7,cnt=r%2?5:6;for(let c=0;c<cnt&&i<n;c++,i++){const x=r%2?66+c*27:52+c*27;rows.push(`<use href="#coin" x="${x}" y="${y}"/>`)}}
+  $('pile').innerHTML=rows.join('');
+}
+function render(){
+  renderKids();
+  const k=kid();
+  if(!k){$('main').classList.add('hide');openSetup(false);return}
+  $('setup').classList.add('hide');$('main').classList.remove('hide');
+  const t=total(k),p=k.goal?t/k.goal:0;
+  document.documentElement.classList.toggle('girl',k.g==='g');$('kName').textContent=k.name;$('kGoal').textContent=k.goalName;
+  $('kSum').textContent=fmt(t);$('kBar').style.width=Math.min(p*100,100)+'%';
+  $('kLeft').textContent=t>=k.goal?`وصلت لحلمك! ${fmt(k.goal)} ريال`:`باقي ${fmt(k.goal-t)} ريال من ${fmt(k.goal)}`;
+  drawPile(p);
+  $('chest').classList.toggle('open',t>=k.goal);$('sparkle').setAttribute('opacity',t>=k.goal?1:0);
+  $('amts').innerHTML=AMTS.map(a=>`<button data-a="${a}" aria-label="أودعت ${a} ريال">${MONEY(a)}${a} ${a===5||a===10?'ريالات':'ريال'}</button>`).join('');
+  $('badges').innerHTML=BADGES.map(b=>`<div class="badge ${b.ok(k)?'got':''}">${star}${b.t}</div>`).join('');
+  const pd=k.log.filter(e=>e.p);$('pendBar').classList.toggle('hide',!pd.length);$('pendTxt').textContent=`${pd.length} ${pd.length>2&&pd.length<11?'إيداعات':'إيداع'} (${fmt(pd.reduce((a,e)=>a+e.a,0))} ريال) تنتظر اعتماد ولي الأمر`;
+  const L=[...k.log].reverse();
+  $('log').innerHTML=L.length?L.map(e=>`<li class="${e.p?'wait':''}"><span>${dShow(e.d)}</span><span class="${e.a>0?'plus':'minus'}">${e.a>0?'+':'−'}${fmt(Math.abs(e.a))} ريال${e.r?` · ${RS[e.r]}`:''}${e.p?' · ينتظر':''}</span></li>`).join(''):'<li class="mute">لسا ما سجلت شيء. أول ريال يبدأ الكنز!</li>';
+  $('doneGoals').textContent=k.done.length?'أحلام حققتها: '+k.done.map(d=>`${d.g} (${fmt(d.a)} ريال)`).join('، '):'';
+  report(k);quizCard(k);
+}
+function report(k){
+  const t=total(k),deps=k.log.filter(e=>e.a>0),days=new Set(deps.map(e=>e.d)).size,wd=k.log.filter(e=>e.a<0).reduce((a,e)=>a-e.a,0);
+  const first=k.log[0]?dShow(k.log[0].d):'-';
+  const all=[...k.log,...(k.hist||[])],cnt=r=>all.filter(e=>e.r===r).length;
+  const txt=`تقرير «كنزي» للادخار
+الطفل: ${k.name}
+الهدف: ${k.goalName} (${fmt(k.goal)} ريال)
+بداية الادخار: ${first}
+الرصيد الحالي: ${fmt(t)} ريال (${Math.min(100,Math.round(t/k.goal*100))}%)
+عدد الإيداعات: ${deps.length} في ${days} يوم
+معتمد من ولي الأمر: ${fmt(deps.filter(e=>!e.p).reduce((a,e)=>a+e.a,0))} ريال، بانتظار الاعتماد: ${fmt(deps.filter(e=>e.p).reduce((a,e)=>a+e.a,0))} ريال
+المسحوب: ${fmt(wd)} ريال
+أهداف محققة: ${k.done.length}
+أسباب السحب: حاجة ${cnt('n')}، رغبة ${cnt('w')}، صدقة ${cnt('s')}
+مرات صبر على رغبة: ${k.res||0}
+الدروس: ${k.li||0} من ${LESSONS.length} (إجابات صحيحة ${k.lr||0})
+اختبار البداية: ${k.pre?k.pre.s+'/5':'لم يُجرَ'}
+اختبار النهاية: ${k.post?k.post.s+'/5':'لم يُجرَ'}
+موافقة ولي الأمر: ${k.consent||S.consent?'نعم':'لا'}
+الأوسمة: ${BADGES.filter(b=>b.ok(k)).map(b=>b.t).join('، ')||'لا يوجد'}
+تاريخ التقرير: ${dShow(today())}`;
+  $('repTxt').value=txt;$('waLink').href='https://wa.me/?text='+encodeURIComponent(txt);
+}
+
+let editing=false,gsel=null;
+function markG(){for(const b of $('gpick').children)b.classList.toggle('on',b.dataset.g===gsel);document.documentElement.classList.toggle('girl',gsel==='g')}
+$('gpick').onclick=e=>{const b=e.target.closest('[data-g]');if(b){gsel=b.dataset.g;markG()}};
+function openSetup(edit){
+  editing=edit;$('setup').classList.remove('hide');$('sErr').textContent='';
+  $('kidStep').classList.remove('hide');$('parentStep').classList.add('hide');$('sSave').textContent=(!S.pin&&!edit)?'التالي':'يلا نبدأ';$('setupSub').textContent='اكتب اسمك، وش تبغى تشتري بفلوسك، وكم سعره.';
+  $('sCancel').classList.toggle('hide',!S.kids.length);
+  const k=edit?kid():null;
+  $('setupTitle').textContent=edit?'تعديل الهدف':(S.kids.length?'طفل جديد':'يا هلا! خلنا نبدأ كنزك');
+  gsel=k?(k.g||'b'):null;markG();$('sConsent').checked=false;$('sRec').value='';$('sName').value=k?k.name:'';$('sGoal').value=k?k.goalName:'';$('sAmt').value=k?k.goal:'';$('sPin').value='';
+}
+$('sSave').onclick=()=>{
+  const n=$('sName').value.trim(),g=$('sGoal').value.trim(),a=Math.round(+$('sAmt').value);
+  if(!gsel)return $('sErr').textContent='اختر: ولد أو بنت.';
+  if(!n||!g)return $('sErr').textContent='اكتب الاسم والحلم.';
+  if(!(a>0&&a<=100000))return $('sErr').textContent='اكتب سعرًا صحيحًا.';
+  $('sErr').textContent='';
+  if(!S.pin&&!editing){
+    if($('parentStep').classList.contains('hide')){
+      $('kidStep').classList.add('hide');$('parentStep').classList.remove('hide');$('sSave').textContent='يلا نبدأ';
+      $('sCancel').classList.remove('hide');$('setupTitle').textContent='لولي الأمر';$('setupSub').textContent='مرة وحدة بس على هذا الجهاز.';return;
+    }
+    const p=$('sPin').value,rc=$('sRec').value.trim();
+    if(!/^\d{4}$/.test(p))return $('sErr').textContent='الرمز لازم 4 أرقام.';
+    if(rc.length<2)return $('sErr').textContent='اكتب كلمة الاستعادة.';
+    if(!$('sConsent').checked)return $('sErr').textContent='نحتاج موافقتك.';
+    S.pin=p;S.rec=rc;S.consent=true;
+  }
+  if(editing&&kid()){const k=kid();k.name=n;k.goalName=g;k.goal=a;k.g=gsel}
+  else{const id='k'+Date.now();S.kids.push({id,name:n,g:gsel,goalName:g,goal:a,log:[],done:[],consent:!!S.consent,nd:0,li:0,lr:0,res:0});S.cur=id}
+  save();render();
+};
+$('sCancel').onclick=()=>{if(!$('parentStep').classList.contains('hide')){$('parentStep').classList.add('hide');$('kidStep').classList.remove('hide');$('sSave').textContent='التالي';$('setupTitle').textContent='يا هلا! خلنا نبدأ كنزك';$('setupSub').textContent='اكتب اسمك، وش تبغى تشتري بفلوسك، وكم سعره.';$('sCancel').classList.toggle('hide',!S.kids.length);$('sCancel').textContent='رجوع';return}$('setup').classList.add('hide');render()};
+$('addKidBtn').onclick=()=>{$('main').classList.add('hide');openSetup(false);window.scrollTo(0,0)};
+$('editBtn').onclick=()=>{$('main').classList.add('hide');openSetup(true);window.scrollTo(0,0)};
+$('kids').onclick=e=>{const b=e.target.closest('[data-id]');if(b){S.cur=b.dataset.id;save();render()}};
+$('amts').onclick=e=>{const b=e.target.closest('[data-a]');if(b)deposit(+b.dataset.a)};
+
+let pending=null;
+function ask(title,msg,fn){pending=fn;$('dTitle').textContent=title;$('dMsg').textContent=msg;$('dPin').value='';$('dErr').textContent='';$('ov').classList.remove('hide');setTimeout(()=>$('dPin').focus(),50)}
+const close=()=>{$('ov').classList.add('hide');pending=null};
+$('dNo').onclick=close;$('dX').onclick=()=>{close();resetDlg()};
+$('dOk').onclick=()=>{if($('dPin').value!==S.pin){$('dErr').textContent='الرمز غير صحيح.';return}const f=pending;close();f&&f()};
+$('dPin').onkeydown=e=>{if(e.key==='Enter')$('dOk').click()};
+function deposit(a){
+  const k=kid();if(!k||!(a>0))return;
+  const before=total(k)>=k.goal;
+  k.log.push({d:today(),a,t:Date.now(),p:1});k.nd=(k.nd||0)+1;save();render();
+  if(!before&&total(k)>=k.goal)return celebrate(k);
+  cheer(1,k);
+  if(k.nd===1&&!k.pre)return setTimeout(()=>offerPre(k),1500);
+  if(k.nd>=2&&k.ld!==today()&&(k.li||0)<LESSONS.length)setTimeout(()=>lesson(k),1500);
+}
+const pickSheet=(title,btn,fn)=>{
+  sheet(`<h3>${title}</h3><div class="amts" style="margin-top:12px">${AMTS.map(a=>`<button data-x="${a}" aria-label="${a} ريال">${MONEY(a)}${a}</button>`).join('')}</div>
+    <input id="cAmt" type="number" inputmode="numeric" min="1" placeholder="أو اكتب المبلغ"><div class="err" id="cErr"></div>
+    <div class="pinrow"><button class="btn-gold" data-x="c">${btn}</button><button class="btn-ghost" data-x="no">إلغاء</button></div>`,x=>{
+    if(x==='no')return close2();
+    const a=x==='c'?Math.round(+$('cAmt').value):+x;
+    if(!(a>0))return $('cErr').textContent='اكتب المبلغ.';
+    fn(a);
+  });
+};
+$('otherBtn').onclick=()=>pickSheet('كم حطيت؟','أودعت',a=>{close2();deposit(a)});
+$('wdBtn').onclick=()=>pickSheet('كم بتاخذ من كنزك؟','التالي',a=>{
+  const k=kid();if(a>total(k))return $('cErr').textContent=`رصيدك ${fmt(total(k))} ريال بس.`;
+  withdraw(a);
+});
+function withdraw(a){
+  const k=kid();
+  sheet(`<h3>ليش بتاخذ من كنزك؟</h3><p class="mute">${fmt(a)} ريال</p><div class="opts">
+    <button data-x="n">أحتاجه<small>شيء ضروري، ما أقدر أستغني عنه</small></button>
+    <button data-x="w">أبغاه<small>شيء أحبه، بس أقدر أستغني عنه</small></button>
+    <button data-x="s">صدقة<small>أساعد أحد محتاج</small></button></div>
+    <div class="pinrow"><button class="btn-ghost" data-x="x">إلغاء</button></div>`,x=>{
+    if(x==='x')return close2();
+    if(x!=='w'){close2();return doWithdraw(a,x)}
+    sheet(`<h3>لحظة يا بطل!</h3><p>هذا شيء تبغاه، مو تحتاجه. لو صبرت، تقرب من حلمك «${esc(k.goalName)}».</p>
+      <div class="opts"><button data-x="wait">أصبر وأخلي كنزي<small>وتاخذ وسام «قاومت رغبة»</small></button><button data-x="go">أبغاه، أكمل</button></div>`,y=>{
+      close2();
+      if(y==='go')return doWithdraw(a,'w');
+      k.res=(k.res||0)+1;save();render();toast('بطل! صبرك يكبّر كنزك');
+    });
+  });
+}
+function doWithdraw(a,r){
+  const k=kid();
+  ask(`سحب ${fmt(a)} ريال`,'ولي الأمر يكتب الرمز للتأكيد',()=>{k.log.push({d:today(),a:-a,t:Date.now(),r});save();render();cheer(-1,k)});
+}
+$('apprBtn').onclick=()=>{
+  const k=kid();if(!k)return;
+  const draw=()=>{const pd=k.log.filter(e=>e.p);if(!pd.length){close2();return render()}
+    sheet(`<h3>اعتماد الإيداعات</h3><p class="mute">تأكد إن الفلوس فعلًا في الحصالة. احذف أي إيداع غلط.</p><ul class="plist">${pd.map(e=>`<li><span>${dShow(e.d)} · <b>${fmt(e.a)} ريال</b></span><button data-x="del:${e.t}">حذف</button></li>`).join('')}</ul>
+      <div class="pinrow"><button class="btn-gold" data-x="ok">اعتماد الكل (${fmt(pd.reduce((s,e)=>s+e.a,0))} ريال)</button><button class="btn-ghost" data-x="no">لاحقًا</button></div>`,x=>{
+      if(x==='no')return close2();
+      if(x.startsWith('del:')){const t=+x.slice(4),i=k.log.findIndex(e=>e.t===t&&e.p);if(i>-1){k.log.splice(i,1);k.nd=Math.max(0,(k.nd||1)-1);save();render()}return draw()}
+      close2();ask('اعتماد الإيداعات','ولي الأمر يكتب الرمز',()=>{for(const e of k.log)delete e.p;save();render();toast('تم الاعتماد')});
+    })};
+  draw();
+};
+$('dNo').addEventListener('click',()=>{$('dPin').classList.remove('hide');$('dOk').classList.remove('hide')});
+$('undoBtn').onclick=()=>{const k=kid();if(!k||!k.log.length)return;ask('تراجع عن آخر عملية','ولي الأمر يكتب الرمز للتأكيد',()=>{const e=k.log.pop();if(e.a>0)k.nd=Math.max(0,(k.nd||1)-1);save();render()})};
+$('delBtn').onclick=()=>{const k=kid();if(!k)return;ask(`حذف ${k.name}`,'سيُحذف كنزه وسجله نهائيًا من هذا الجهاز.',()=>{S.kids=S.kids.filter(x=>x!==k);S.cur=S.kids[0]?S.kids[0].id:null;save();render()})};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('repTxt').value);$('copyBtn').textContent='تم النسخ'}catch(e){$('repTxt').select();$('copyBtn').textContent='انسخ يدويًا'}setTimeout(()=>$('copyBtn').textContent='نسخ التقرير',1800)};
+
+const CHEERS=['أحسنت يا بطل!','كنزك يكبر!','رائع! استمر','قربت من حلمك!','يا سلام عليك!'];
+function cheer(sign,k){
+  const ch=$('chest');
+  if(sign>0){
+    $('fall').innerHTML='<use href="#coin" x="120" y="100" class="drop"/><use href="#coin" x="104" y="96" class="drop" style="animation-delay:.12s"/><use href="#coin" x="136" y="98" class="drop" style="animation-delay:.24s"/>';
+    setTimeout(()=>{$('fall').innerHTML='';ch.classList.remove('happy');void ch.offsetWidth;ch.classList.add('happy')},800);
+  }else{
+    $('mouth').setAttribute('d','M110 188 Q120 181 130 188');setTimeout(()=>$('mouth').setAttribute('d','M110 183 Q120 192 130 183'),2200);
+  }
+  toast(sign>0?CHEERS[Math.floor(Math.random()*CHEERS.length)]:'ولا يهمك، نرجع نجمع من جديد',sign<0);
+}
+function celebrate(k){
+  const c=$('conf');c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*0.8}s;background:${['#f5b301','#ffd65a','#0e7c86','#e8554e'][i%4]}"></i>`).join('');
+  setTimeout(()=>c.innerHTML='',3600);
+  pending=null;$('dTitle').textContent=`مبروك يا ${k.name}!`;$('dMsg').textContent=`جمعت ${fmt(k.goal)} ريال وحققت حلمك: ${k.goalName}. تقدر تشتريه الحين من فلوسك!`;
+  $('dPin').classList.add('hide');$('dErr').textContent='';$('dOk').textContent='هدف جديد';$('dNo').textContent='تمام';$('ov').classList.remove('hide');
+  $('dOk').onclick=()=>{
+    k.done.push({g:k.goalName,a:k.goal,d:today()});k.hist=[...(k.hist||[]),...k.log];k.log=[];save();close();resetDlg();$('main').classList.add('hide');openSetup(true);
+  };
+  $('dNo').onclick=()=>{close();resetDlg()};
+}
+function resetDlg(){
+  $('dPin').classList.remove('hide');$('dOk').classList.remove('hide');$('dOk').textContent='تأكيد';$('dNo').textContent='إلغاء';
+  $('dNo').onclick=close;
+  $('dOk').onclick=()=>{if($('dPin').value!==S.pin){$('dErr').textContent='الرمز غير صحيح.';return}const f=pending;close();f&&f()};
+}
+
+const RS={n:'حاجة',w:'رغبة',s:'صدقة'};
+function toast(m,alt){const t=document.createElement('div');t.className='toast';t.textContent=m;if(alt)t.style.background='var(--purple)';document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+let h2=null;
+function sheet(html,fn){h2=fn;$('d2').innerHTML='<button class="xbtn" data-x="__close" aria-label="إغلاق">×</button>'+html;$('ov2').classList.remove('hide')}
+function close2(){$('ov2').classList.add('hide');h2=null}
+$('d2').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='__close')return close2();if(h2)h2(b.dataset.x,b)};
+$('ov2').onclick=e=>{if(e.target===$('ov2'))close2()};
+$('ov').onclick=e=>{if(e.target===$('ov'))close()};
+function info(t,m){sheet(`<h3>${esc(t)}</h3><p class="mute">${esc(m)}</p><div class="pinrow"><button class="btn-gold" data-x="ok">تمام</button></div>`,()=>close2())}
+
+const LESSONS=[
+ {t:'ليش ندّخر؟',b:'الادخار يعني تخلي جزء من فلوسك اليوم، عشان تشتري شيء أكبر بكرة.',q:'معك 10 ريال وتبغى لعبة بـ 30. وش الأفضل؟',o:['أصرفها كلها حلاوة','أدخر كل أسبوع لين أجمع 30','أنسى اللعبة'],a:1},
+ {t:'حاجة ولا رغبة؟',b:'الحاجة شيء ما نقدر نعيش بدونه، مثل الأكل والماء. الرغبة شيء نحبه بس نقدر نستغني عنه.',q:'أي واحد من هذي حاجة؟',o:['ماء للشرب','لعبة جديدة','حلاوة'],a:0},
+ {t:'الصبر يكبّر الكنز',b:'كل مرة تصبر وما تصرف على شيء تبغاه بس، كنزك يقرب من حلمك.',q:'شفت حلاوة في البقالة وأنت تجمع لدراجة. وش تسوي؟',o:['أشتريها على طول','أفكر: هي أهم من الدراجة؟','آخذ كنزي كله'],a:1},
+ {t:'نحافظ على أغراضنا',b:'كل شيء نشتريه وراه تعب وفلوس. لما نحافظ على أغراضنا ما نحتاج نشتري بدالها.',q:'قلمك انكسر شوي بس يكتب. وش تسوي؟',o:['أرميه وأشتري جديد','أستخدمه لين يخلص','أكسره زيادة'],a:1},
+ {t:'قارن قبل ما تشتري',b:'نفس الشيء ممكن يكون أرخص في مكان ثاني. المقارنة توفّر فلوسك.',q:'نفس اللعبة في محل بـ 20 ومحل بـ 15. من وين تشتري؟',o:['من محل الـ 20','من محل الـ 15','ما يفرق'],a:1},
+ {t:'الصدقة بركة',b:'لما نعطي جزء بسيط من فلوسنا لمن يحتاج، نساعد غيرنا ويبارك الله لنا.',q:'صاحبك نسي فلوس الفسحة وأنت معك زيادة. وش تسوي؟',o:['أشاركه','أتجاهله','أبيعه أغلى'],a:0}
+];
+function lesson(k){
+  const L=LESSONS[k.li||0];if(!L)return;
+  sheet(`<div class="step">درس ${(k.li||0)+1} من ${LESSONS.length}</div><h3>${L.t}</h3><div class="lesson-body">${L.b}</div><b>${L.q}</b>
+    <div class="opts">${L.o.map((o,i)=>`<button data-x="${i}">${o}</button>`).join('')}</div><div class="pinrow" id="lNext"></div>`,(x,b)=>{
+    if(x==='next')return close2();
+    if($('lNext').innerHTML)return;
+    const ok=+x===L.a,btns=$('d2').querySelectorAll('.opts button');
+    btns[L.a].classList.add('right');if(!ok)b.classList.add('wrong');
+    k.li=(k.li||0)+1;k.ld=today();if(ok)k.lr=(k.lr||0)+1;save();render();
+    $('lNext').innerHTML=`<p style="width:100%;margin:0;font-weight:800">${ok?'صح! أحسنت':'ولا يهمك، الجواب الصح باللون الأخضر'}</p><button class="btn-gold" data-x="next">تمام</button>`;
+  });
+}
+const QUIZ=[
+ {q:'وش يعني ادخار؟',o:['أصرف كل فلوسي','أخلي جزء من فلوسي لبعدين','أستلف من أحد'],a:1},
+ {q:'أي واحد من هذي رغبة، مو حاجة؟',o:['أكل','دواء','لعبة إلكترونية جديدة'],a:2},
+ {q:'معك 20 ريال وتبغى شيء بـ 50. وش تسوي؟',o:['أدخر لين أجمع 50','أزعل وأتركه','أشتري أي شيء بـ 20 الحين'],a:0},
+ {q:'لو تركت النور شغال وأنت طالع، وش يصير؟',o:['ما يصير شيء','تزيد فاتورة الكهرباء','يصير النور أحلى'],a:1},
+ {q:'قبل ما تشتري شيء غالي، وش الأفضل؟',o:['أشتريه بسرعة','أفكر هل أحتاجه وأقارن الأسعار','أشتري اثنين'],a:1}
+];
+function quiz(k,kind){
+  let i=0,sc=0;
+  const show=()=>{
+    if(i>=QUIZ.length){k[kind]={s:sc,d:today()};save();render();
+      return sheet(`<h3>خلصت!</h3><p>جبت <b>${sc}</b> من ${QUIZ.length}.</p><p class="mute">${kind==='pre'?'بعد شهر من الادخار نعيد نفس الأسئلة ونشوف كم تعلمت.':'شوف الفرق عن اختبار البداية في صفحة التقرير.'}</p><div class="pinrow"><button class="btn-gold" data-x="ok">تمام</button></div>`,()=>close2())}
+    const Q=QUIZ[i];
+    sheet(`<div class="step">${kind==='pre'?'اختبار البداية':'اختبار النهاية'} · سؤال ${i+1} من ${QUIZ.length}</div><h3>${Q.q}</h3><div class="opts">${Q.o.map((o,j)=>`<button data-x="${j}">${o}</button>`).join('')}</div>`,x=>{if(+x===Q.a)sc++;i++;show()});
+  };
+  show();
+}
+function offerPre(k){
+  sheet(`<h3>قبل ما نبدأ يا ${esc(k.name)}</h3><p>5 أسئلة سريعة عن الفلوس. ما فيها صح وغلط يزعل، بس نبغى نعرف وش تعرف.</p><div class="opts"><button data-x="go">يلا نبدأ</button><button data-x="later">بعدين</button></div>`,x=>{close2();if(x==='go')quiz(k,'pre')});
+}
+function quizCard(k){
+  $('preS').textContent=k.pre?k.pre.s+'/5':'—';$('preD').textContent=k.pre?dShow(k.pre.d):'';
+  $('postS').textContent=k.post?k.post.s+'/5':'—';$('postD').textContent=k.post?dShow(k.post.d):'';
+  $('preBtn').classList.toggle('hide',!!k.pre);$('postBtn').classList.toggle('hide',!k.pre||!!k.post);
+  let h='';if(k.pre&&!k.post){const days=Math.floor((new Date(today())-new Date(k.pre.d))/864e5);h=days<30?`مضى ${days} يوم من اختبار البداية. الأفضل تسوي اختبار النهاية بعد 30 يوم.`:'حان وقت اختبار النهاية!'}
+  $('postHint').textContent=h;
+}
+$('preBtn').onclick=()=>{const k=kid();if(k)quiz(k,'pre')};
+$('postBtn').onclick=()=>{const k=kid();if(k)quiz(k,'post')};
+const enc=o=>'KANZI1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>{t=t.trim();if(!t.startsWith('KANZI1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(7)))));if(!o||!Array.isArray(o.kids))throw 0;return o};
+$('bkBtn').onclick=()=>{const c=enc(S);$('bkTxt').value=c;$('bkTxt').classList.remove('hide');$('bkRow').classList.remove('hide');$('bkWa').href='https://wa.me/?text='+encodeURIComponent('نسخة احتياطية لكنزي ('+today()+'):\n'+c)};
+$('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('bkTxt').value);toast('تم نسخ الرمز')}catch(e){$('bkTxt').select()}};
+$('rsBtn').onclick=()=>{
+  let o;try{o=dec($('rsTxt').value)}catch(e){$('rsErr').textContent='الرمز غير صحيح.';return}
+  $('rsErr').textContent='';
+  sheet(`<h3>استعادة البيانات؟</h3><p class="mute">بيانات هذا الجهاز تنستبدل بالنسخة (${o.kids.length} طفل).</p><div class="pinrow"><button class="btn-gold" data-x="ok">استعادة</button><button class="btn-ghost" data-x="no">إلغاء</button></div>`,x=>{
+    close2();if(x!=='ok')return;S=o;if(!S.kids.find(k=>k.id===S.cur))S.cur=S.kids[0]?S.kids[0].id:null;save();$('rsTxt').value='';render();toast('رجعت بياناتك!')});
+};
+$('forgot').onclick=()=>{
+  close();resetDlg();
+  if(!S.rec)return info('ما فيه كلمة استعادة','استعد بياناتك من النسخة الاحتياطية، أو تواصل مع صاحب المبادرة.');
+  sheet(`<h3>نسيت الرمز؟</h3><p class="mute">اكتب كلمة الاستعادة، ثم رمزًا جديدًا من 4 أرقام.</p><input id="fRec" autocomplete="off" placeholder="كلمة الاستعادة"><input id="fPin" type="password" inputmode="numeric" maxlength="4" placeholder="الرمز الجديد"><div class="err" id="fErr"></div><div class="pinrow"><button class="btn-gold" data-x="ok">حفظ</button><button class="btn-ghost" data-x="no">إلغاء</button></div>`,x=>{
+    if(x==='no')return close2();
+    if($('fRec').value.trim()!==S.rec)return $('fErr').textContent='كلمة الاستعادة غير صحيحة.';
+    if(!/^\d{4}$/.test($('fPin').value))return $('fErr').textContent='الرمز لازم 4 أرقام.';
+    S.pin=$('fPin').value;save();close2();toast('تم تغيير الرمز');
+  });
+};
+for(const k of S.kids){if(k.nd==null)k.nd=k.log.filter(e=>e.a>0).length}
+let tab='home';
+function showTab(t){tab=t;for(const v of document.querySelectorAll('.v'))v.classList.toggle('off',v.dataset.v!==t);for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.t===t);window.scrollTo(0,0)}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)showTab(b.dataset.t)};
+const syncTabs=()=>$('tabs').classList.toggle('hide',$('main').classList.contains('hide'));
+new MutationObserver(syncTabs).observe($('main'),{attributes:true,attributeFilter:['class']});
+showTab('home');
+$('logo').onclick=()=>{close2();if(!$('setup').classList.contains('hide')&&kid()){$('setup').classList.add('hide');render()}showTab('home')};
+if(!S.cur&&S.kids[0])S.cur=S.kids[0].id;
+render();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>

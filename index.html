@@ -68,6 +68,14 @@ input{min-height:48px;border-radius:12px;border:2px solid var(--line);background
 .setup h2{font-size:28px;margin-bottom:6px}
 .field{margin-top:12px}.field label{display:block;font-weight:700;margin-bottom:4px}
 .err{color:var(--coral);font-size:15px;min-height:22px}
+.phrow{display:flex;align-items:center;gap:14px}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:99px;padding:8px 20px;font-weight:800;cursor:pointer}
+.ava{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;background:var(--gold2);border:4px solid #fff;box-shadow:0 3px 0 var(--sh)}
+.ava img,.ava svg{width:100%;height:100%;object-fit:cover;display:block}
+.ava.big{width:96px;height:96px}
+.ages{display:flex;flex-wrap:wrap;gap:8px}
+.ages button{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;background:var(--bg);border:3px solid transparent;font-size:20px}
+.ages button.on{background:var(--gold2);border-color:var(--gold);color:#4a2c00}
 .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;background:var(--bg);padding:10px 12px;border-radius:16px}
 .consent input{width:26px;height:26px;min-height:0;flex:none;margin-top:2px;accent-color:var(--teal)}
 </style>
@@ -75,6 +83,8 @@ input{min-height:48px;border-radius:12px;border:2px solid var(--line);background
   <h2 id="setupTitle">يا هلا! خلنا نبدأ كنزك</h2>
   <p class="mute" id="setupSub">اكتب اسمك، وش تبغى تشتري بفلوسك، وكم سعره.</p>
   <div id="kidStep"><div class="field"><label>أنت</label><div class="gpick" id="gpick"><button type="button" data-g="b"><svg viewBox="0 0 64 64"><path d="M12 30 Q12 10 32 10 Q52 10 52 30 Q44 20 32 22 Q20 20 12 30Z" fill="#5a3a1a"/><circle cx="32" cy="34" r="20" fill="#ffd2a8"/><circle cx="25" cy="33" r="3" fill="#22305e"/><circle cx="39" cy="33" r="3" fill="#22305e"/><circle cx="21" cy="40" r="3.5" fill="#ff8fb8" opacity=".7"/><circle cx="43" cy="40" r="3.5" fill="#ff8fb8" opacity=".7"/><path d="M26 42 Q32 48 38 42" stroke="#a0522d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>ولد</button><button type="button" data-g="g"><svg viewBox="0 0 64 64"><path d="M10 52 Q8 14 32 12 Q56 14 54 52 Q50 30 32 24 Q14 30 10 52Z" fill="#7a3a1a"/><circle cx="14" cy="18" r="6" fill="#ff6fa8"/><circle cx="50" cy="18" r="6" fill="#ff6fa8"/><circle cx="32" cy="34" r="20" fill="#ffd2a8"/><circle cx="25" cy="33" r="3" fill="#22305e"/><circle cx="39" cy="33" r="3" fill="#22305e"/><circle cx="21" cy="40" r="3.5" fill="#ff8fb8" opacity=".7"/><circle cx="43" cy="40" r="3.5" fill="#ff8fb8" opacity=".7"/><path d="M26 42 Q32 48 38 42" stroke="#a0522d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>بنت</button></div></div>
+  <div class="field"><label>صورتي</label><div class="phrow"><div class="ava big" id="phPrev"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn-ghost filebtn">اختر صورة<input type="file" accept="image/*" id="sPhoto" hidden></label><button type="button" class="btn-ghost hide" id="phDel">إزالة</button></div></div><div class="mute">الصورة تنحفظ على هذا الجوال فقط.</div></div>
+  <div class="field"><label>عمري</label><div class="ages" id="ages"></div></div>
   <div class="field"><label for="sName">اسمك</label><input id="sName" maxlength="20" autocomplete="off"></div>
   <div class="field"><label for="sGoal">حلمي (وش أبغى أشتري؟)</label><input id="sGoal" maxlength="30" placeholder="مثلًا: دراجة"></div>
   <div class="field"><label for="sAmt">سعره بالريال</label><input id="sAmt" type="number" inputmode="numeric" min="1" max="100000"></div></div>
@@ -91,6 +101,15 @@ input{min-height:48px;border-radius:12px;border:2px solid var(--line);background
 .hero{text-align:center;padding-top:22px}
 .hero h2{font-size:clamp(26px,6vw,36px)}
 .goalname{color:var(--pink);font-weight:800}
+.herotop{position:relative;display:flex;justify-content:center;margin-bottom:8px}
+.herotop .ava.big{width:110px;height:110px;border-width:5px}
+.spk{position:absolute;inset-inline-end:0;top:0;width:52px;height:52px;min-height:0;padding:10px;border-radius:50%;background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--sh)}
+.spk svg{width:100%;height:100%}
+.kid{display:inline-flex;align-items:center;gap:6px;padding-inline-start:6px}
+.kid .ava{width:32px;height:32px;border-width:2px;box-shadow:none}
+.opts.pics{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.opts.pics button{text-align:center;font-size:20px;padding:12px 6px}
+.opts.pics .em{display:block;font-size:52px;line-height:1.15}
 .eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .happy{animation:wob .5s ease-in-out 2}
@@ -108,6 +127,7 @@ input{min-height:48px;border-radius:12px;border:2px solid var(--line);background
 </style>
 <main id="main" class="hide">
 <section class="card hero v" data-v="home">
+  <div class="herotop"><div class="ava big" id="kAva"></div><button class="spk" id="spkBtn" aria-label="اسمع"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
   <h2>حلم <span id="kName"></span>: <span class="goalname" id="kGoal"></span></h2>
   <svg class="chest" id="chest" viewBox="0 0 240 210" role="img" aria-label="صندوق الكنز">
     <defs>
@@ -214,7 +234,7 @@ details.set summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44p
 <details class="set"><summary>الإعدادات</summary>
   <div class="row"><button class="btn-ghost" id="editBtn">تعديل الهدف</button></div>
   <h4>نسخة احتياطية</h4>
-  <p class="mute">انسخ الرمز واحفظه أو أرسله لنفسك. لو انمسحت البيانات أو غيرت الجوال ترجعها منه.</p>
+  <p class="mute">انسخ الرمز واحفظه أو أرسله لنفسك. لو انمسحت البيانات أو غيرت الجوال ترجعها منه. (الصور ما تدخل في النسخة.)</p>
   <div class="row"><button class="btn-teal" id="bkBtn">إنشاء نسخة احتياطية</button></div>
   <textarea id="bkTxt" class="hide" readonly></textarea>
   <div class="row hide" id="bkRow"><button class="btn-ghost" id="bkCopy">نسخ الرمز</button><a class="wa" id="bkWa" href="#" target="_blank" rel="noopener">أرسله لنفسي بالواتساب</a></div>
@@ -310,7 +330,7 @@ const BADGES=[
 const star='<svg viewBox="0 0 40 40"><path d="M20 2l5 11 12 1.4-9 8.2 2.6 12L20 28.6 9.4 34.6 12 22.6 3 14.4 15 13z" fill="#ffe066" stroke="#d99a00" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="19" r="1.8" fill="#4a2c00"/><circle cx="24" cy="19" r="1.8" fill="#4a2c00"/><path d="M16.5 23.5 Q20 27 23.5 23.5" stroke="#4a2c00" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="13" cy="23" r="1.8" fill="#ff8fb8"/><circle cx="27" cy="23" r="1.8" fill="#ff8fb8"/></svg>';
 
 function renderKids(){
-  $('kids').innerHTML=S.kids.map(k=>`<button class="kid ${k.id===S.cur?'on':''}" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join('');
+  $('kids').innerHTML=S.kids.map(k=>`<button class="kid ${k.id===S.cur?'on':''}" data-id="${esc(k.id)}"><span class="ava">${avatar(k)}</span>${esc(k.name)}</button>`).join('');
 }
 function drawPile(p){
   const n=Math.round(Math.min(p,1)*28),rows=[];let i=0;
@@ -324,7 +344,7 @@ function render(){
   $('setup').classList.add('hide');$('main').classList.remove('hide');
   const t=total(k),p=k.goal?t/k.goal:0;
   document.documentElement.classList.toggle('girl',k.g==='g');$('kName').textContent=k.name;$('kGoal').textContent=k.goalName;
-  $('kSum').textContent=fmt(t);$('kBar').style.width=Math.min(p*100,100)+'%';
+  $('kAva').innerHTML=avatar(k);$('kSum').textContent=fmt(t);$('kBar').style.width=Math.min(p*100,100)+'%';
   $('kLeft').textContent=t>=k.goal?`وصلت لحلمك! ${fmt(k.goal)} ريال`:`باقي ${fmt(k.goal-t)} ريال من ${fmt(k.goal)}`;
   drawPile(p);
   $('chest').classList.toggle('open',t>=k.goal);$('sparkle').setAttribute('opacity',t>=k.goal?1:0);
@@ -351,9 +371,10 @@ function report(k){
 أهداف محققة: ${k.done.length}
 أسباب السحب: حاجة ${cnt('n')}، رغبة ${cnt('w')}، صدقة ${cnt('s')}
 مرات صبر على رغبة: ${k.res||0}
-الدروس: ${k.li||0} من ${LESSONS.length} (إجابات صحيحة ${k.lr||0})
-اختبار البداية: ${k.pre?k.pre.s+'/5':'لم يُجرَ'}
-اختبار النهاية: ${k.post?k.post.s+'/5':'لم يُجرَ'}
+الدروس: ${k.li||0} من ${LS(k).length} (إجابات صحيحة ${k.lr||0})
+العمر: ${k.age||'-'} سنوات (${little(k)?'وضع الصغار':'الوضع العادي'})
+اختبار البداية: ${k.pre?k.pre.s+'/'+(k.pre.n||5):'لم يُجرَ'}
+اختبار النهاية: ${k.post?k.post.s+'/'+(k.post.n||5):'لم يُجرَ'}
 موافقة ولي الأمر: ${k.consent||S.consent?'نعم':'لا'}
 الأوسمة: ${BADGES.filter(b=>b.ok(k)).map(b=>b.t).join('، ')||'لا يوجد'}
 تاريخ التقرير: ${dShow(today())}`;
@@ -361,19 +382,35 @@ function report(k){
 }
 
 let editing=false,gsel=null;
+let asel=null,psel=null;
+$('ages').innerHTML=[3,4,5,6,7,8,9,10,11,12,13,14].map(a=>`<button type="button" data-age="${a}">${a}</button>`).join('');
+function markAge(){for(const b of $('ages').children)b.classList.toggle('on',+b.dataset.age===asel)}
+$('ages').onclick=e=>{const b=e.target.closest('[data-age]');if(b){asel=+b.dataset.age;markAge()}};
+function markPh(){$('phPrev').innerHTML=psel?`<img alt="" src="${psel}">`:faceSvg(gsel||'b');$('phDel').classList.toggle('hide',!psel)}
+$('phDel').onclick=()=>{psel=null;markPh()};
+$('sPhoto').onchange=e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const c=document.createElement('canvas'),Z=240,m=Math.min(img.width,img.height);c.width=c.height=Z;
+    c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2.6,m,m,0,0,Z,Z);
+    psel=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(url);markPh()};
+  img.onerror=()=>{$('sErr').textContent='ما قدرت أفتح الصورة.';URL.revokeObjectURL(url)};
+  img.src=url;e.target.value='';
+};
 function markG(){for(const b of $('gpick').children)b.classList.toggle('on',b.dataset.g===gsel);document.documentElement.classList.toggle('girl',gsel==='g')}
-$('gpick').onclick=e=>{const b=e.target.closest('[data-g]');if(b){gsel=b.dataset.g;markG()}};
+$('gpick').onclick=e=>{const b=e.target.closest('[data-g]');if(b){gsel=b.dataset.g;markG();markPh()}};
 function openSetup(edit){
   editing=edit;$('setup').classList.remove('hide');$('sErr').textContent='';
   $('kidStep').classList.remove('hide');$('parentStep').classList.add('hide');$('sSave').textContent=(!S.pin&&!edit)?'التالي':'يلا نبدأ';$('setupSub').textContent='اكتب اسمك، وش تبغى تشتري بفلوسك، وكم سعره.';
   $('sCancel').classList.toggle('hide',!S.kids.length);
   const k=edit?kid():null;
   $('setupTitle').textContent=edit?'تعديل الهدف':(S.kids.length?'طفل جديد':'يا هلا! خلنا نبدأ كنزك');
-  gsel=k?(k.g||'b'):null;markG();$('sConsent').checked=false;$('sRec').value='';$('sName').value=k?k.name:'';$('sGoal').value=k?k.goalName:'';$('sAmt').value=k?k.goal:'';$('sPin').value='';
+  gsel=k?(k.g||'b'):null;markG();asel=k?(k.age||null):null;markAge();psel=k?(k.photo||null):null;markPh();$('sConsent').checked=false;$('sRec').value='';$('sName').value=k?k.name:'';$('sGoal').value=k?k.goalName:'';$('sAmt').value=k?k.goal:'';$('sPin').value='';
 }
 $('sSave').onclick=()=>{
   const n=$('sName').value.trim(),g=$('sGoal').value.trim(),a=Math.round(+$('sAmt').value);
   if(!gsel)return $('sErr').textContent='اختر: ولد أو بنت.';
+  if(!asel)return $('sErr').textContent='اختر عمرك.';
   if(!n||!g)return $('sErr').textContent='اكتب الاسم والحلم.';
   if(!(a>0&&a<=100000))return $('sErr').textContent='اكتب سعرًا صحيحًا.';
   $('sErr').textContent='';
@@ -388,8 +425,8 @@ $('sSave').onclick=()=>{
     if(!$('sConsent').checked)return $('sErr').textContent='نحتاج موافقتك.';
     S.pin=p;S.rec=rc;S.consent=true;
   }
-  if(editing&&kid()){const k=kid();k.name=n;k.goalName=g;k.goal=a;k.g=gsel}
-  else{const id='k'+Date.now();S.kids.push({id,name:n,g:gsel,goalName:g,goal:a,log:[],done:[],consent:!!S.consent,nd:0,li:0,lr:0,res:0});S.cur=id}
+  if(editing&&kid()){const k=kid();k.name=n;k.goalName=g;k.goal=a;k.g=gsel;k.age=asel;if(psel)k.photo=psel;else delete k.photo}
+  else{const id='k'+Date.now();S.kids.push({id,name:n,g:gsel,age:asel,...(psel?{photo:psel}:{}),goalName:g,goal:a,log:[],done:[],consent:!!S.consent,nd:0,li:0,lr:0,res:0});S.cur=id}
   save();render();
 };
 $('sCancel').onclick=()=>{if(!$('parentStep').classList.contains('hide')){$('parentStep').classList.add('hide');$('kidStep').classList.remove('hide');$('sSave').textContent='التالي';$('setupTitle').textContent='يا هلا! خلنا نبدأ كنزك';$('setupSub').textContent='اكتب اسمك، وش تبغى تشتري بفلوسك، وكم سعره.';$('sCancel').classList.toggle('hide',!S.kids.length);$('sCancel').textContent='رجوع';return}$('setup').classList.add('hide');render()};
@@ -408,10 +445,11 @@ function deposit(a){
   const k=kid();if(!k||!(a>0))return;
   const before=total(k)>=k.goal;
   k.log.push({d:today(),a,t:Date.now(),p:1});k.nd=(k.nd||0)+1;save();render();
+  if(little(k))say(`${G(k,'أحسنت','أحسنتِ')} يا ${k.name}! ${G(k,'حطيت','حطيتي')} ${a} ريال. كنزك صار ${total(k)} ريال`);
   if(!before&&total(k)>=k.goal)return celebrate(k);
   cheer(1,k);
   if(k.nd===1&&!k.pre)return setTimeout(()=>offerPre(k),1500);
-  if(k.nd>=2&&k.ld!==today()&&(k.li||0)<LESSONS.length)setTimeout(()=>lesson(k),1500);
+  if(k.nd>=2&&k.ld!==today()&&(k.li||0)<LS(k).length)setTimeout(()=>lesson(k),1500);
 }
 const pickSheet=(title,btn,fn)=>{
   sheet(`<h3>${title}</h3><div class="amts" style="margin-top:12px">${AMTS.map(a=>`<button data-x="${a}" aria-label="${a} ريال">${MONEY(a)}${a}</button>`).join('')}</div>
@@ -430,18 +468,20 @@ $('wdBtn').onclick=()=>pickSheet('كم بتاخذ من كنزك؟','التالي
 });
 function withdraw(a){
   const k=kid();
-  sheet(`<h3>ليش بتاخذ من كنزك؟</h3><p class="mute">${fmt(a)} ريال</p><div class="opts">
-    <button data-x="n">أحتاجه<small>شيء ضروري، ما أقدر أستغني عنه</small></button>
-    <button data-x="w">أبغاه<small>شيء أحبه، بس أقدر أستغني عنه</small></button>
-    <button data-x="s">صدقة<small>أساعد أحد محتاج</small></button></div>
+  const L=little(k);if(L)say(`ليش ${G(k,'بتاخذ','بتاخذين')} من كنزك؟ ${G(k,'تحتاجه','تحتاجينه')}، ولا ${G(k,'تبغاه','تبغينه')}، ولا صدقة؟`);
+  sheet(`<h3>ليش بتاخذ من كنزك؟</h3><p class="mute">${fmt(a)} ريال</p><div class="opts ${L?'pics':''}">
+    <button data-x="n">${L?'<span class="em">🍞</span>':''}أحتاجه${L?'':'<small>شيء ضروري، ما أقدر أستغني عنه</small>'}</button>
+    <button data-x="w">${L?'<span class="em">🍭</span>':''}أبغاه${L?'':'<small>شيء أحبه، بس أقدر أستغني عنه</small>'}</button>
+    <button data-x="s">${L?'<span class="em">🤝</span>':''}صدقة${L?'':'<small>أساعد أحد محتاج</small>'}</button></div>
     <div class="pinrow"><button class="btn-ghost" data-x="x">إلغاء</button></div>`,x=>{
     if(x==='x')return close2();
     if(x!=='w'){close2();return doWithdraw(a,x)}
+    if(L)say(`لحظة يا ${k.name}! لو ${G(k,'صبرت','صبرتي')}، تقرب من حلمك ${k.goalName}`);
     sheet(`<h3>لحظة يا بطل!</h3><p>هذا شيء تبغاه، مو تحتاجه. لو صبرت، تقرب من حلمك «${esc(k.goalName)}».</p>
       <div class="opts"><button data-x="wait">أصبر وأخلي كنزي<small>وتاخذ وسام «قاومت رغبة»</small></button><button data-x="go">أبغاه، أكمل</button></div>`,y=>{
       close2();
       if(y==='go')return doWithdraw(a,'w');
-      k.res=(k.res||0)+1;save();render();toast('بطل! صبرك يكبّر كنزك');
+      k.res=(k.res||0)+1;save();render();toast(G(k,'بطل','بطلة')+'! صبرك يكبّر كنزك');if(L)say(G(k,'بطل','بطلة')+'! صبرك يكبّر كنزك');
     });
   });
 }
@@ -479,7 +519,7 @@ function cheer(sign,k){
 function celebrate(k){
   const c=$('conf');c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*0.8}s;background:${['#f5b301','#ffd65a','#0e7c86','#e8554e'][i%4]}"></i>`).join('');
   setTimeout(()=>c.innerHTML='',3600);
-  pending=null;$('dTitle').textContent=`مبروك يا ${k.name}!`;$('dMsg').textContent=`جمعت ${fmt(k.goal)} ريال وحققت حلمك: ${k.goalName}. تقدر تشتريه الحين من فلوسك!`;
+  pending=null;if(little(k))say(`مبروك يا ${k.name}! ${G(k,'حققت','حققتي')} حلمك`);$('dTitle').textContent=`مبروك يا ${k.name}!`;$('dMsg').textContent=`جمعت ${fmt(k.goal)} ريال وحققت حلمك: ${k.goalName}. تقدر تشتريه الحين من فلوسك!`;
   $('dPin').classList.add('hide');$('dErr').textContent='';$('dOk').textContent='هدف جديد';$('dNo').textContent='تمام';$('ov').classList.remove('hide');
   $('dOk').onclick=()=>{
     k.done.push({g:k.goalName,a:k.goal,d:today()});k.hist=[...(k.hist||[]),...k.log];k.log=[];save();close();resetDlg();$('main').classList.add('hide');openSetup(true);
@@ -492,6 +532,29 @@ function resetDlg(){
   $('dOk').onclick=()=>{if($('dPin').value!==S.pin){$('dErr').textContent='الرمز غير صحيح.';return}const f=pending;close();f&&f()};
 }
 
+
+const little=k=>!!k&&k.age>0&&k.age<=5;
+const G=(k,m,f)=>k&&k.g==='g'?f:m;
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const safePic=p=>typeof p==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p);
+function faceSvg(g){return g==='g'?`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#ffd6ea"/><path d="M10 56 Q8 14 32 12 Q56 14 54 56 Q50 30 32 24 Q14 30 10 56Z" fill="#7a3a1a"/><circle cx="14" cy="18" r="6" fill="#ff6fa8"/><circle cx="50" cy="18" r="6" fill="#ff6fa8"/><circle cx="32" cy="36" r="19" fill="#ffd2a8"/><circle cx="25" cy="35" r="3" fill="#22305e"/><circle cx="39" cy="35" r="3" fill="#22305e"/><path d="M26 44 Q32 49 38 44" stroke="#a0522d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`:`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#cfeeff"/><path d="M12 32 Q12 10 32 10 Q52 10 52 32 Q44 20 32 22 Q20 20 12 32Z" fill="#5a3a1a"/><circle cx="32" cy="36" r="19" fill="#ffd2a8"/><circle cx="25" cy="35" r="3" fill="#22305e"/><circle cx="39" cy="35" r="3" fill="#22305e"/><path d="M26 44 Q32 49 38 44" stroke="#a0522d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`}
+function avatar(k){return safePic(k.photo)?`<img alt="" src="${k.photo}">`:faceSvg(k.g)}
+const optHtml=(o,sm)=>{if(!sm)return o;const i=o.indexOf(' ');return i>0?`<span class="em">${o.slice(0,i)}</span>${o.slice(i+1)}`:`<span class="em">${o}</span>`};
+const LESSONS_S=[
+ {t:'الحصالة بيت الفلوس',b:'الحصالة بيت الفلوس. كل ما حطينا فيها، كبر كنزنا.',q:'وين نحط الفلوس عشان نجمعها؟',o:['🐷 الحصالة','🗑️ الزبالة','🛋️ تحت الكنب'],a:0},
+ {t:'نحتاجه ولا نبغاه؟',b:'الماء نحتاجه دايم. الحلاوة نحبها، بس نقدر نستغني عنها.',q:'أي واحد نحتاجه؟',o:['💧 ماء','🍭 حلاوة','🎈 بالونة'],a:0},
+ {t:'الصبر يكبّر الكنز',b:'كل ما صبرنا وما صرفنا، صار عندنا فلوس أكثر.',q:'وين الفلوس الأكثر؟',o:['🪙 وحدة','🪙🪙🪙 ثلاث'],a:1},
+ {t:'نحافظ على ألعابنا',b:'لما نحافظ على ألعابنا، ما نحتاج نشتري غيرها.',q:'وش نسوي بلعبتنا؟',o:['🧸 نحافظ عليها','💥 نكسرها'],a:0},
+ {t:'نساعد غيرنا',b:'لما نعطي المحتاج، نفرّحه ويبارك الله لنا.',q:'صاحبك ما عنده أكل. وش تسوي؟',o:['🤝 أشاركه','🙈 أتركه'],a:0}
+];
+const QUIZ_S=[
+ {q:'وين نحط الفلوس عشان نجمعها؟',o:['🗑️ الزبالة','🐷 الحصالة','🛋️ تحت الكنب'],a:1},
+ {q:'أي واحد نحتاجه؟',o:['🍭 حلاوة','🎈 بالونة','💧 ماء'],a:2},
+ {q:'وين الفلوس الأكثر؟',o:['🪙🪙🪙 ثلاث','🪙 وحدة'],a:0}
+];
+const LS=k=>little(k)?LESSONS_S:LESSONS;
+const QZ=k=>little(k)?QUIZ_S:QUIZ;
+$('spkBtn').onclick=()=>{const k=kid();if(!k)return;const t=total(k);say(t>=k.goal?`مبروك يا ${k.name}! ${G(k,'وصلت','وصلتي')} لحلمك ${k.goalName}`:`يا ${k.name}، كنزك فيه ${t} ريال. باقي ${k.goal-t} ريال على ${k.goalName}`)};
 const RS={n:'حاجة',w:'رغبة',s:'صدقة'};
 function toast(m,alt){const t=document.createElement('div');t.className='toast';t.textContent=m;if(alt)t.style.background='var(--purple)';document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 let h2=null;
@@ -511,14 +574,16 @@ const LESSONS=[
  {t:'الصدقة بركة',b:'لما نعطي جزء بسيط من فلوسنا لمن يحتاج، نساعد غيرنا ويبارك الله لنا.',q:'صاحبك نسي فلوس الفسحة وأنت معك زيادة. وش تسوي؟',o:['أشاركه','أتجاهله','أبيعه أغلى'],a:0}
 ];
 function lesson(k){
-  const L=LESSONS[k.li||0];if(!L)return;
-  sheet(`<div class="step">درس ${(k.li||0)+1} من ${LESSONS.length}</div><h3>${L.t}</h3><div class="lesson-body">${L.b}</div><b>${L.q}</b>
-    <div class="opts">${L.o.map((o,i)=>`<button data-x="${i}">${o}</button>`).join('')}</div><div class="pinrow" id="lNext"></div>`,(x,b)=>{
+  const LL=LS(k),L=LL[k.li||0];if(!L)return;const sm=little(k);
+  if(sm)say(L.b+' '+L.q);
+  sheet(`<div class="step">درس ${(k.li||0)+1} من ${LL.length}</div><h3>${L.t}</h3><div class="lesson-body">${L.b}</div><b>${L.q}</b>${sm?'<div class="pinrow"><button class="btn-ghost" data-x="rep">اسمع مرة ثانية</button></div>':''}
+    <div class="opts ${sm?'pics':''}">${L.o.map((o,i)=>`<button data-x="${i}">${optHtml(o,sm)}</button>`).join('')}</div><div class="pinrow" id="lNext"></div>`,(x,b)=>{
     if(x==='next')return close2();
+    if(x==='rep')return say(L.b+' '+L.q);
     if($('lNext').innerHTML)return;
     const ok=+x===L.a,btns=$('d2').querySelectorAll('.opts button');
     btns[L.a].classList.add('right');if(!ok)b.classList.add('wrong');
-    k.li=(k.li||0)+1;k.ld=today();if(ok)k.lr=(k.lr||0)+1;save();render();
+    k.li=(k.li||0)+1;k.ld=today();if(ok)k.lr=(k.lr||0)+1;save();render();if(sm)say(ok?`صح! ${G(k,'أحسنت','أحسنتِ')}`:'ولا يهمك، الجواب الصح هو الأخضر');
     $('lNext').innerHTML=`<p style="width:100%;margin:0;font-weight:800">${ok?'صح! أحسنت':'ولا يهمك، الجواب الصح باللون الأخضر'}</p><button class="btn-gold" data-x="next">تمام</button>`;
   });
 }
@@ -530,28 +595,29 @@ const QUIZ=[
  {q:'قبل ما تشتري شيء غالي، وش الأفضل؟',o:['أشتريه بسرعة','أفكر هل أحتاجه وأقارن الأسعار','أشتري اثنين'],a:1}
 ];
 function quiz(k,kind){
-  let i=0,sc=0;
+  let i=0,sc=0;const QQ=QZ(k),sm=little(k);
   const show=()=>{
-    if(i>=QUIZ.length){k[kind]={s:sc,d:today()};save();render();
-      return sheet(`<h3>خلصت!</h3><p>جبت <b>${sc}</b> من ${QUIZ.length}.</p><p class="mute">${kind==='pre'?'بعد شهر من الادخار نعيد نفس الأسئلة ونشوف كم تعلمت.':'شوف الفرق عن اختبار البداية في صفحة التقرير.'}</p><div class="pinrow"><button class="btn-gold" data-x="ok">تمام</button></div>`,()=>close2())}
-    const Q=QUIZ[i];
-    sheet(`<div class="step">${kind==='pre'?'اختبار البداية':'اختبار النهاية'} · سؤال ${i+1} من ${QUIZ.length}</div><h3>${Q.q}</h3><div class="opts">${Q.o.map((o,j)=>`<button data-x="${j}">${o}</button>`).join('')}</div>`,x=>{if(+x===Q.a)sc++;i++;show()});
+    if(i>=QQ.length){k[kind]={s:sc,n:QQ.length,d:today()};save();render();if(sm)say(`${G(k,'خلصت','خلصتي')}! ${G(k,'أحسنت','أحسنتِ')} يا ${k.name}`);
+      return sheet(`<h3>خلصت!</h3><p>جبت <b>${sc}</b> من ${QQ.length}.</p><p class="mute">${kind==='pre'?'بعد شهر من الادخار نعيد نفس الأسئلة ونشوف كم تعلمت.':'شوف الفرق عن اختبار البداية في صفحة التقرير.'}</p><div class="pinrow"><button class="btn-gold" data-x="ok">تمام</button></div>`,()=>close2())}
+    const Q=QQ[i];if(sm)say(Q.q);
+    sheet(`<div class="step">${kind==='pre'?'اختبار البداية':'اختبار النهاية'} · سؤال ${i+1} من ${QQ.length}</div><h3>${Q.q}</h3>${sm?'<div class="pinrow"><button class="btn-ghost" data-x="rep">اسمع مرة ثانية</button></div>':''}<div class="opts ${sm?'pics':''}">${Q.o.map((o,j)=>`<button data-x="${j}">${optHtml(o,sm)}</button>`).join('')}</div>`,x=>{if(x==='rep')return say(Q.q);if(+x===Q.a)sc++;i++;show()});
   };
   show();
 }
 function offerPre(k){
-  sheet(`<h3>قبل ما نبدأ يا ${esc(k.name)}</h3><p>5 أسئلة سريعة عن الفلوس. ما فيها صح وغلط يزعل، بس نبغى نعرف وش تعرف.</p><div class="opts"><button data-x="go">يلا نبدأ</button><button data-x="later">بعدين</button></div>`,x=>{close2();if(x==='go')quiz(k,'pre')});
+  if(little(k))say(`يا ${k.name}، نلعب لعبة أسئلة؟`);
+  sheet(`<h3>قبل ما نبدأ يا ${esc(k.name)}</h3><p>${QZ(k).length} أسئلة سريعة عن الفلوس. ما فيها صح وغلط يزعل، بس نبغى نعرف وش تعرف.</p><div class="opts"><button data-x="go">يلا نبدأ</button><button data-x="later">بعدين</button></div>`,x=>{close2();if(x==='go')quiz(k,'pre')});
 }
 function quizCard(k){
-  $('preS').textContent=k.pre?k.pre.s+'/5':'—';$('preD').textContent=k.pre?dShow(k.pre.d):'';
-  $('postS').textContent=k.post?k.post.s+'/5':'—';$('postD').textContent=k.post?dShow(k.post.d):'';
+  $('preS').textContent=k.pre?k.pre.s+'/'+(k.pre.n||5):'—';$('preD').textContent=k.pre?dShow(k.pre.d):'';
+  $('postS').textContent=k.post?k.post.s+'/'+(k.post.n||5):'—';$('postD').textContent=k.post?dShow(k.post.d):'';
   $('preBtn').classList.toggle('hide',!!k.pre);$('postBtn').classList.toggle('hide',!k.pre||!!k.post);
   let h='';if(k.pre&&!k.post){const days=Math.floor((new Date(today())-new Date(k.pre.d))/864e5);h=days<30?`مضى ${days} يوم من اختبار البداية. الأفضل تسوي اختبار النهاية بعد 30 يوم.`:'حان وقت اختبار النهاية!'}
   $('postHint').textContent=h;
 }
 $('preBtn').onclick=()=>{const k=kid();if(k)quiz(k,'pre')};
 $('postBtn').onclick=()=>{const k=kid();if(k)quiz(k,'post')};
-const enc=o=>'KANZI1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const enc=o=>'KANZI1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o,(k,v)=>k==='photo'?undefined:v))));
 const dec=t=>{t=t.trim();if(!t.startsWith('KANZI1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(7)))));if(!o||!Array.isArray(o.kids))throw 0;return o};
 $('bkBtn').onclick=()=>{const c=enc(S);$('bkTxt').value=c;$('bkTxt').classList.remove('hide');$('bkRow').classList.remove('hide');$('bkWa').href='https://wa.me/?text='+encodeURIComponent('نسخة احتياطية لكنزي ('+today()+'):\n'+c)};
 $('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('bkTxt').value);toast('تم نسخ الرمز')}catch(e){$('bkTxt').select()}};
@@ -559,7 +625,7 @@ $('rsBtn').onclick=()=>{
   let o;try{o=dec($('rsTxt').value)}catch(e){$('rsErr').textContent='الرمز غير صحيح.';return}
   $('rsErr').textContent='';
   sheet(`<h3>استعادة البيانات؟</h3><p class="mute">بيانات هذا الجهاز تنستبدل بالنسخة (${o.kids.length} طفل).</p><div class="pinrow"><button class="btn-gold" data-x="ok">استعادة</button><button class="btn-ghost" data-x="no">إلغاء</button></div>`,x=>{
-    close2();if(x!=='ok')return;S=o;if(!S.kids.find(k=>k.id===S.cur))S.cur=S.kids[0]?S.kids[0].id:null;save();$('rsTxt').value='';render();toast('رجعت بياناتك!')});
+    close2();if(x!=='ok')return;for(const k of o.kids){const old=S.kids.find(z=>z.id===k.id);if(old&&old.photo&&!k.photo)k.photo=old.photo}S=o;if(!S.kids.find(k=>k.id===S.cur))S.cur=S.kids[0]?S.kids[0].id:null;save();$('rsTxt').value='';render();toast('رجعت بياناتك!')});
 };
 $('forgot').onclick=()=>{
   close();resetDlg();

@@ -1,7 +1,7 @@
 // كنزي - يشغّل التطبيق بدون إنترنت. غيّر رقم النسخة عند كل تحديث.
-const CACHE = 'kanzi-v1';
+const CACHE = 'kanzi-v2';
 const FILES = ['./', './index.html', './cairo.ttf', './manifest.json',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
+  './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

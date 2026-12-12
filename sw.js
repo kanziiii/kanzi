@@ -1,5 +1,5 @@
 // كنزي - يشغّل التطبيق بدون إنترنت. غيّر رقم النسخة عند كل تحديث.
-const CACHE = 'kanzi-v4';
+const CACHE = 'kanzi-v8';
 const FILES = ['./', './index.html', './cairo.ttf', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
